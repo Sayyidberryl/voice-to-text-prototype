@@ -1,13 +1,16 @@
 import os
 from app.transcriber import transcribe_chunks
-from app.pdf_generator import generate_pdf
-from app.docx_generator import generate_docx
-from app.txt_generator import generate_txt
-from app.config import OUTPUT_DIR
+from app.generators.pdf_generator import generate_pdf
+from app.generators.docx_generator import generate_docx
+from app.generators.txt_generator import generate_txt
+from app.config import OUTPUT_DIR, TRANSCRIBE_CLIENT
 
-def run(input_file: str):
-    print("Transcribing...")
-    full_text = transcribe_chunks(input_file)
+def run(input_file: str, client: str = None):
+    if client is None:
+        client = TRANSCRIBE_CLIENT
+
+    print(f"Transcribing using client: {client}...")
+    full_text = transcribe_chunks(input_file, client=client)  # <- pake chunks pipeline
 
     os.makedirs(OUTPUT_DIR, exist_ok=True)
     output_pdf = f"{OUTPUT_DIR}/laporan.pdf"
@@ -23,7 +26,8 @@ def run(input_file: str):
     print("Generating DOCX...")
     generate_docx(full_text, output_docx)
 
-    print(f"DONE → {output_pdf},{output_txt},{output_docx} ")
+    print(f"DONE → {output_pdf}, {output_txt}, {output_docx}")
 
 if __name__ == "__main__":
-    run("input/python_audio.mp3")
+    # Bisa override client langsung di sini
+    run("input/python_audio.mp3", client="gemini")

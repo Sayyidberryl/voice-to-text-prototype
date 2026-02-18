@@ -5,3 +5,4 @@ moviepy
 fpdf
 ffmpeg
 python-docx
+openai
