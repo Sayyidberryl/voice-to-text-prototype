@@ -30,9 +30,7 @@ def extract_audio(input_file: str) -> str:
 
 
 def split_audio(audio_path: str, chunk_sec: int = 1200):
-    """
-    Split wav into chunks for Gemini STT
-    """
+
     chunks = []
 
     result = subprocess.run(
@@ -69,12 +67,7 @@ def split_audio(audio_path: str, chunk_sec: int = 1200):
 
     return chunks
 def split_audio_bytes(input_file: str, chunk_sec: int = 1200):
-    """
-    High level helper:
-    input: mp3 / mp4 / wav
-    output: list of audio bytes (wav)
-    """
-
+   
     # 1. extract to wav
     wav_path = extract_audio(input_file)
 

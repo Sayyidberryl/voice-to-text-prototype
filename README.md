@@ -20,6 +20,8 @@ voice-to-text-prototype/
 │  ├─ gemini_client.py # Wrapper Gemini API
 │  ├─ audio_processor.py # Extract audio ke WAV mono 16kHZ
 │  ├─ pdf_generator.py # Pembuat pdf
+│  ├─ docx_generator.py # Pembuat docx
+│  ├─ txt_generator.py # Pembuat txt
 ├─ input/              # Temp file untuk mp4/mp3
 ├─ temp/               # Temp audio & chunks
 ├─ output/             # Hasil transkripsi

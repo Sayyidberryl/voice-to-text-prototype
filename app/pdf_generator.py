@@ -1,7 +1,6 @@
 from fpdf import FPDF
 
 def generate_pdf(paragraphs: list[str], output_path: str):
-    """Buat PDF dari list paragraf, tiap paragraf ada jarak."""
     pdf = FPDF()
     pdf.set_auto_page_break(auto=True, margin=15)
     pdf.add_page()

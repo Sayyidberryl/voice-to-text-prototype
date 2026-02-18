@@ -2,7 +2,6 @@ import os
 from docx import Document
 
 def generate_docx(paragraphs: list[str], output_path: str):
-    """Buat DOCX dari list paragraf, tiap paragraf ada jarak."""
     os.makedirs(os.path.dirname(output_path), exist_ok=True)
 
     doc = Document()
