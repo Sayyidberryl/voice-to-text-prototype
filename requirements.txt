@@ -1,0 +1,7 @@
+google-generativeai
+python-dotenv
+pydub
+moviepy
+fpdf
+ffmpeg
+python-docx
