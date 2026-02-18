@@ -1,8 +1,8 @@
 import os
 from app.transcriber import transcribe_chunks
-from app.pdf_generator import generate_pdf
-from app.docx_generator import generate_docx
-from app.txt_generator import generate_txt
+from app.generators.pdf_generator import generate_pdf
+from app.generators.docx_generator import generate_docx
+from app.generators.txt_generator import generate_txt
 from app.config import OUTPUT_DIR
 
 def run(input_file: str):
