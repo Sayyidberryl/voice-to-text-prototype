@@ -9,8 +9,9 @@ def transcribe_chunks(input_file: str) -> list[str]:
     for i, chunk in enumerate(chunks, start=1):
         print(f"Transcribing chunk {i}/{len(chunks)}")
         text = transcribe_chunk_audio(chunk)
-        text = " ".join(text.replace("\n", " ").replace("\r", " ").split())
-        if text:
-            paragraphs.append(text)
+
+        paras = [p.strip() for p in text.split("\n") if p.strip()]
+        paragraphs.extend(paras)
 
     return paragraphs
+

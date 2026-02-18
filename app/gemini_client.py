@@ -22,7 +22,7 @@ def transcribe_chunk_audio(
                 contents=[{
                     "role": "user",
                     "parts": [
-                        {"text": "Transcribe this audio to Indonesian text."},
+                        {"text": "Transkrip audio ini ke bahasa Indonesia menjadi paragraf naratif yang alami, mudah dibaca, dan rapi."},
                         {
                             "inline_data": {
                                 "mime_type": "audio/wav",
