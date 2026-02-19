@@ -8,6 +8,7 @@ Pipeline mencakup:
 3. Split audio menjadi chunk sesuai batas ukuran API
 4. Kirim chunk ke Gemini 2.5-Flash untuk **transkripsi**
 5. Gabungkan hasil menjadi teks akhir
+6. ✨ **[NEW]** Generate ringkasan otomatis menggunakan LLM
 
 ---
 
@@ -19,14 +20,17 @@ voice-to-text-prototype/
 │  ├─ transcriber.py   # Logic split & loop transcribe
 │  ├─ gemini_client.py # Wrapper Gemini API
 │  ├─ audio_processor.py # Extract audio ke WAV mono 16kHZ
+│  ├─ summarizer.py    # ✨ NEW: Auto summary dengan chunking
 │  ├─ pdf_generator.py # Pembuat pdf
 │  ├─ docx_generator.py # Pembuat docx
 │  ├─ txt_generator.py # Pembuat txt
+│  ├─ config.py        # Configuration
 ├─ input/              # Temp file untuk mp4/mp3
 ├─ temp/               # Temp audio & chunks
 ├─ output/             # Hasil transkripsi
 ├─ .env                # API key dan config
-└─ README.md
+├─ README.md
+└─ SUMMARY_FEATURE.md  # ✨ Dokumentasi fitur ringkasan
 ```
 
 ---
@@ -35,10 +39,18 @@ voice-to-text-prototype/
 ```dotenv
 GEMINI_API_KEY=YOUR_API_KEY_HERE
 CHUNK_DURATION_MINUTES=20
+
+# ✨ Summary Configuration
+ENABLE_SUMMARY=true
+SUMMARY_TYPE=bullet
+MAX_TOKENS_PER_CHUNK=30000
 ```
 
 - **GEMINI_API_KEY** → API key Gemini 2.5-Flash  
 - **CHUNK_DURATION_MINUTES** → durasi tiap audio chunk (default: 20 menit)
+- **ENABLE_SUMMARY** → aktifkan ringkasan otomatis (true/false)
+- **SUMMARY_TYPE** → tipe ringkasan: `bullet` atau `executive`
+- **MAX_TOKENS_PER_CHUNK** → batas token per chunk untuk summarization
 
 ---
 
@@ -78,6 +90,7 @@ Script akan:
 - Extract audio WAV 16kHz mono
 - Split audio menjadi chunk (sesuai config `.env`)
 - Kirim ke Gemini 2.5-Flash untuk transkripsi
+- ✨ **Generate ringkasan otomatis** (jika `ENABLE_SUMMARY=true`)
 - Simpan hasil gabungan di folder `output/`
 
 ---
@@ -85,7 +98,10 @@ Script akan:
 ## 📝 Example
 ```
 Input: input/c.mp4
-Output: output/c_transcript.pdf
+Output: 
+  - output/laporan.pdf (dengan ringkasan)
+  - output/laporan.txt (dengan ringkasan)
+  - output/laporan.docx (dengan ringkasan)
 ```
 
 Log transkripsi:
@@ -93,7 +109,12 @@ Log transkripsi:
 Transcribing chunk 1/3
 Transcribing chunk 2/3
 ...
-Transcription finished. Saved to output/c_transcript.txt
+Generating bullet summary...
+Summary generated successfully!
+Generating PDF...
+Generating TXT...
+Generating DOCX...
+DONE → output/laporan.pdf, output/laporan.txt, output/laporan.docx
 ```
 
 ---
@@ -103,11 +124,51 @@ Transcription finished. Saved to output/c_transcript.txt
 - **Audio format**: WAV 16kHz mono. FFmpeg otomatis handle conversion.
 - **Retries**: Transcribe otomatis retry 3x saat server disconnect.
 - **Environment**: Simpan API key di `.env` agar aman.
+- ✨ **Summary**: Lihat [SUMMARY_FEATURE.md](SUMMARY_FEATURE.md) untuk detail fitur ringkasan
 
 ---
 
-## 🖼 Optional Visual Flow
+## 🖼 Visual Flow
 ```
-[Video/Audio Input] -> [Extract Audio WAV 16kHz Mono] -> [Split into Chunks] -> [Gemini 2.5-Flash Transcribe] -> [Combine Text] -> [Output TXT]
+[Video/Audio Input] 
+    ↓
+[Extract Audio WAV 16kHz Mono] 
+    ↓
+[Split into Chunks] 
+    ↓
+[Gemini 2.5-Flash Transcribe] 
+    ↓
+[Combine Text] 
+    ↓
+✨ [Auto Summary (LLM)] ← NEW!
+    ↓
+[Output PDF/TXT/DOCX with Summary]
 ```
+
+---
+
+## ✨ Features
+
+### Core Features:
+- ✅ Video/Audio to Text transcription
+- ✅ Multi-format support (MP4, MP3, WAV, etc.)
+- ✅ Automatic audio chunking
+- ✅ Retry mechanism for reliability
+- ✅ Multiple output formats (PDF, TXT, DOCX)
+
+### NEW - Auto Summary:
+- ✅ Automatic text summarization using LLM
+- ✅ Two summary types: Bullet points & Executive summary
+- ✅ Smart chunking for long texts
+- ✅ Configurable via `.env`
+- ✅ Integrated into all output formats
+
+---
+
+## 🔒 Security Best Practices
+- ✅ API keys stored in `.env` (not committed to Git)
+- ✅ Environment variables for sensitive data
+- ✅ Retry mechanism with exponential backoff
+- ✅ Error handling and validation
+- ✅ Type hints for code safety
 
