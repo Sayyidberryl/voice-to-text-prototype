@@ -7,6 +7,7 @@ __pycache__/
 venv/
 env/
 *.env
+!.env.example
 
 # IDE / editor
 .vscode/
@@ -18,3 +19,15 @@ Thumbs.db
 
 # Logs
 *.log
+
+# Project specific
+input/*
+!input/__init__.py
+output/*
+!output/__init__.py
+temp/
+temp_audio/
+
+# API Keys (extra safety)
+*_key.txt
+*_secret.txt
