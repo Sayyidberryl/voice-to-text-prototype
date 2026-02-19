@@ -36,30 +36,30 @@ def summarize_text(
     """
     full_text = "\n\n".join(paragraphs)
     
-    # Estimasi: 1 token ≈ 4 karakter
+ 
     estimated_tokens = len(full_text) // 4
     
-    # Jika teks cukup pendek, langsung ringkas
+
     if estimated_tokens <= max_tokens_per_chunk:
         print("Generating summary...")
         return generate_summary(full_text, summary_type)
     
-    # Teks terlalu panjang → chunking strategy
+
     print(f"Text too long (~{estimated_tokens} tokens). Using chunking strategy...")
     chunks = split_text_by_tokens(full_text, max_tokens_per_chunk)
     print(f"Split into {len(chunks)} chunks")
     
-    # Ringkas per chunk
+
     partial_summaries = []
     for i, chunk in enumerate(chunks, 1):
         print(f"Summarizing chunk {i}/{len(chunks)}...")
         summary = generate_summary(chunk, summary_type)
         partial_summaries.append(summary)
     
-    # Gabungkan partial summaries
+
     combined = "\n\n".join(partial_summaries)
     
-    # Jika hasil gabungan masih terlalu panjang, lakukan final summarization
+
     if len(combined) // 4 > max_tokens_per_chunk:
         print("Performing final summarization...")
         return generate_summary(combined, summary_type)

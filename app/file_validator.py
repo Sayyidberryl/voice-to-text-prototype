@@ -26,11 +26,11 @@ def validate_file(file_path: str) -> None:
     """
     path = Path(file_path)
     
-    # Check if file exists
+
     if not path.exists():
         raise FileValidationError(f"File tidak ditemukan: {file_path}")
     
-    # Validate extension
+
     extension = path.suffix.lower()
     if extension not in ALLOWED_EXTENSIONS:
         raise FileValidationError(
@@ -38,7 +38,7 @@ def validate_file(file_path: str) -> None:
             f"Format yang diizinkan: {', '.join(ALLOWED_EXTENSIONS)}"
         )
     
-    # Validate mime type
+  
     mime_type, _ = mimetypes.guess_type(file_path)
     if mime_type not in ALLOWED_MIME_TYPES:
         raise FileValidationError(
@@ -46,7 +46,7 @@ def validate_file(file_path: str) -> None:
             f"File mungkin corrupt atau format tidak sesuai."
         )
     
-    # Validate file size
+
     file_size_mb = path.stat().st_size / (1024 * 1024)
     if file_size_mb > MAX_FILE_SIZE_MB:
         raise FileValidationError(
